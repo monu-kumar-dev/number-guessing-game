@@ -5,17 +5,21 @@ const attempts = document.getElementById("attempts");
 const previousGuess = document.getElementById("previous-guess");
 const restartBtn = document.getElementById("restart-btn");
 
-const randomNumber = Math.floor(Math.random() * 100) + 1;
+let randomNumber = Math.floor(Math.random() * 100) + 1;
 
 let attemptsCounter = 0;
 
 const checkGuess = () => {
   const guessValue = Number(guessNumber.value);
+
   if (guessValue <= 0 || guessValue > 100) {
     feedback.innerHTML = "Invalid number Entered.";
     return;
   }
+
   previousGuess.innerText = guessValue;
+  guessNumber.value = "";
+
   if (guessValue === randomNumber) {
     feedback.innerHTML = "Correct";
     submitBtn.disabled = true;
@@ -36,3 +40,16 @@ guessNumber.addEventListener("keydown", (event) => {
     checkGuess();
   }
 });
+
+const playAgain = () => {
+  submitBtn.disabled = false;
+  guessNumber.disabled = false;
+  randomNumber = Math.floor(Math.random() * 100) + 1;
+  guessNumber.value = "";
+  attemptsCounter = 0;
+  attempts.innerText = attemptsCounter;
+  previousGuess.innerText = "--";
+  feedback.innerText = "Your feedback will appear here.";
+};
+
+restartBtn.addEventListener("click", playAgain);
