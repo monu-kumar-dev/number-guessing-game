@@ -92,6 +92,12 @@ body {
   gap: 10px;
 }
 
+.previous-guess-value {
+  margin-top: 14px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
 #restart-btn {
   margin: 10px 0px;
   height: 40px;
